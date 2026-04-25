@@ -13,6 +13,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 GLOBAL_SKILLS_DIR="$HOME/.claude/skills"
+CURSOR_SKILLS_DIR="$HOME/.cursor/skills"
 WORKSPACE_ROOT="${WORKSPACE_ROOT:-$HOME/project}"
 
 DRY_RUN=false
@@ -79,6 +80,19 @@ install_global_skills() {
   # Each skill is a directory with SKILL.md inside
   for dir in "$SCRIPT_DIR/global-skills"/*/; do
     [ -d "$dir" ] && copy_skill_dir "$dir" "$GLOBAL_SKILLS_DIR"
+  done
+
+  echo ""
+  echo "═══ Global Skills → $CURSOR_SKILLS_DIR (cursor mirror)"
+
+  if $DRY_RUN; then
+    info "[DRY RUN] mkdir -p $CURSOR_SKILLS_DIR"
+  else
+    mkdir -p "$CURSOR_SKILLS_DIR"
+  fi
+
+  for dir in "$SCRIPT_DIR/global-skills"/*/; do
+    [ -d "$dir" ] && copy_skill_dir "$dir" "$CURSOR_SKILLS_DIR"
   done
 }
 
