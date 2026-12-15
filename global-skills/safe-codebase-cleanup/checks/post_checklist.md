@@ -7,7 +7,7 @@ Run after EVERY step. A single failure means: revert the step, report the issue,
 ## After Each Step
 
 ### Tests
-- [ ] Ruby: `bundle exec rspec --format progress`
+- [ ] Ruby: the pack test command (`agentic-rails-pack#commands.test`) with `--format progress`
   - Must match or exceed baseline pass count
   - Zero new failures allowed
 - [ ] JS/TS: `npm test -- --ci`
@@ -22,7 +22,7 @@ Run after EVERY step. A single failure means: revert the step, report the issue,
   - Must exit 0 with no exceptions
 
 ### Lint (informational, not blocking)
-- [ ] `bundle exec rubocop --format simple 2>/dev/null | tail -5`
+- [ ] Ruby: the pack lint command (`agentic-rails-pack#commands.lint`) with `--format simple 2>/dev/null | tail -5`
 - [ ] `npm run lint -- --quiet 2>/dev/null | tail -5`
   - Compare against baseline — note new violations but don't block on pre-existing ones
 

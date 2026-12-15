@@ -44,10 +44,12 @@ These are the patterns Code Deslopper targets that **no existing tool catches**:
 
 ```bash
 # 1. Brakeman — security (run FIRST; any finding = Risk 5, stop)
-bundle exec brakeman --format json --output brakeman.json
+#    Scanner argv resolves from the pack (agentic-rails-pack#commands.security).
+<pack security command> --format json --output brakeman.json
 
 # 2. RuboCop — complexity, style, Rails-specific cops
-bundle exec rubocop --format json --out rubocop.json app/ lib/ config/
+#    Lint argv resolves from the pack (agentic-rails-pack#commands.lint).
+<pack lint command> --format json --out rubocop.json app/ lib/ config/
 
 # 3. RubyCritic — combined Reek + Flay + Flog report
 bundle exec rubycritic --format json --no-browser app/ lib/ -p rubycritic.json

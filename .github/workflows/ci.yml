@@ -21,6 +21,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Syntax check scripts
-        run: bash -n install.sh sync.sh tests/install.test.sh
+        run: bash -n install.sh sync.sh tests/install.test.sh tests/enf10.test.sh
       - name: Run lifecycle contract tests
         run: bash tests/install.test.sh
+      - name: ENF-10 pack reference check
+        run: bash tests/enf10.test.sh

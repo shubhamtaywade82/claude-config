@@ -123,7 +123,7 @@ When refactoring a method that has YARD documentation:
 
 ## After Refactoring — Verification Checklist
 
-- [ ] All tests pass: `bundle exec rspec` / `npm test`
+- [ ] All tests pass: the pack test command (`agentic-rails-pack#commands.test`) / `npm test`
 - [ ] No new Brakeman warnings: `brakeman -A`
 - [ ] No new RuboCop violations: `rubocop --only Metrics,Style,Layout`
 - [ ] Schema is up to date: `rails db:migrate:status` (all up)

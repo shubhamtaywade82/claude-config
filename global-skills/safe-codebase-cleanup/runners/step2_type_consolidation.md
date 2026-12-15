@@ -71,7 +71,7 @@ For Ruby (PORO contracts):
 
 ```bash
 npx tsc --noEmit          # TypeScript
-bundle exec rspec         # Ruby
+<pack test command>   # Ruby — agentic-rails-pack#commands.test
 grep -rn "duplicate_type_name" src/  # Confirm old definition is gone
 ```
 
