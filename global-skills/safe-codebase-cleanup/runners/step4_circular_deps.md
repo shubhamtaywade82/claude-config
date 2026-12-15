@@ -113,7 +113,7 @@ npx madge --circular src/ | grep "module_a"
 # Should show 0 results for the fixed modules
 
 # Run tests
-bundle exec rspec   # or npm test
+<pack test command>   # agentic-rails-pack#commands.test; or npm test
 ```
 
 ---

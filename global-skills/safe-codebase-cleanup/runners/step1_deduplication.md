@@ -69,7 +69,7 @@ For each HIGH finding:
 
 After each extraction:
 ```bash
-bundle exec rspec --format progress   # or npm test
+<pack test command> --format progress   # agentic-rails-pack#commands.test; or npm test
 git diff --stat
 ```
 

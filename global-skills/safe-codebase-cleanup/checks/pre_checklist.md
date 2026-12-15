@@ -16,7 +16,7 @@ Verify ALL items before starting any cleanup step. If any item fails, stop and r
 ## Test Baseline
 
 - [ ] Full test suite passes before any changes:
-  - Ruby: `bundle exec rspec --format progress`
+  - Ruby: the pack test command (`agentic-rails-pack#commands.test`) with `--format progress`
   - JS/TS: `npm test -- --ci`
   - Record baseline pass count — any regression after a step = revert immediately
 
